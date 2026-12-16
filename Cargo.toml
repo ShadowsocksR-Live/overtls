@@ -6,7 +6,7 @@ license = "MIT"
 description = "A simple proxy tunnel, minimalist tool for bypassing the GFW."
 repository = "https://github.com/ShadowsocksR-Live/overtls"
 readme = "readme.md"
-rust-version = "1.89"
+rust-version = "1.91"
 
 [lib]
 crate-type = ["staticlib", "cdylib", "lib"]
@@ -16,45 +16,45 @@ name = "overtls-bin"
 path = "src/bin/main.rs"
 
 [dependencies]
-anytls = { version = "0.5.3", default-features = false, features = [
+anytls = { version = "0.5.4", default-features = false, features = [
     "panel-sync",
 ] }
 async-shared-timeout = "0.2.2"
 base64easy = "0.1.7"
-bytes = "1.12.1"
-chrono = "0.4.45"
-clap = { version = "4.6.7", features = ["derive", "cargo", "wrap_help"] }
+bytes = "1.12.2"
+chrono = "0.4.46"
+clap = { version = "4.6.10", features = ["derive", "cargo", "wrap_help"] }
 connection-pool = { version = "0.3.9", default-features = false }
-ctrlc2 = { version = "4.0.0", features = ["async", "termination"] }
+ctrlc2 = { version = "4.0.3", features = ["async", "termination"] }
 dotenvy = "0.15.7"
-env_logger = "0.11.11"
+env_logger = "0.11.13"
 futures-util = { version = "0.3.34", default-features = false, features = [
     "sink",
     "std",
 ] }
-hickory-proto = "0.26.3"
-http = "1.5.0"
+hickory-proto = "0.26.4"
+http = "1.6.0"
 httparse = "1.10.1"
-log = { version = "0.4.34", features = ["std"] }
+log = { version = "0.4.35", features = ["std"] }
 method_name = { version = "0.3.4", default-features = false, features = [
     "unstable",
 ] }
 moka = { version = "0.12.16", default-features = false, features = ["future"] }
-notify = "8.2.0"
+notify = "9.0.0"
 reqwest = { version = "0.13.5", default-features = false, features = [
     "rustls",
     "json",
 ] }
-rustls = { version = "0.23.46", default-features = false, features = [
+rustls = { version = "0.23.49", default-features = false, features = [
     "std",
     "tls12",
     "logging",
     "aws_lc_rs",
 ] }
 rustls-pemfile = "2.2.0"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
-socket2 = "0.6.5"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+socket2 = "0.6.7"
 socks-hub = { version = "0.2.13", default-features = false, features = [
     "httpproxy",
 ] }
@@ -63,7 +63,7 @@ socks5-impl = { version = "0.10.3", default-features = false, features = [
     "serde",
 ] }
 thiserror = "2.0.21"
-tokio = { version = "1.54.0", features = ["full"] }
+tokio = { version = "1.54.2", features = ["full"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = [
     "logging",
     "tls12",
@@ -73,13 +73,13 @@ tokio-tungstenite = { version = "0.30.0", features = [
     "rustls-tls-webpki-roots",
 ] }
 tokio-util = "0.7.20"
-url = { version = "2.5.8", default-features = false, features = ["serde"] }
-uuid = { version = "1.28.0", features = ["serde", "v4"] }
-webpki-roots = "1.0.10"
+url = { version = "2.5.9", default-features = false, features = ["serde"] }
+uuid = { version = "1.29.3", features = ["serde", "v4"] }
+webpki-roots = "1.0.12"
 
 [target.'cfg(target_os = "android")'.dependencies]
 android_logger = "0.15.1"
-jni = { version = "0.22.4", default-features = false }
+jni = { version = "0.22.5", default-features = false }
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-service = "0.8.1"
@@ -88,4 +88,4 @@ windows-service = "0.8.1"
 daemonize = "0.5.0"
 
 [build-dependencies]
-chrono = "0.4.45"
+chrono = "0.4.46"
