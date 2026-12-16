@@ -1,26 +1,50 @@
 name: Build mips-unknown-linux-gnu Releases
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag (for example v0.3.18)"
+        required: true
+        type: string
   push:
     tags:
       - "v*.*.*"
 env:
   CARGO_TERM_COLOR: always
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
       matrix:
-        target:
-          - mips-unknown-linux-gnu
-
         include:
           - target: mips-unknown-linux-gnu
-            host_os: ubuntu-latest
+            host_os: ubuntu-22.04
 
     runs-on: ${{ matrix.host_os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.tag || github.ref_name }}
+
+      - name: Validate release tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG"
+            exit 1
+          fi
+          if ! git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Tag does not exist: $RELEASE_TAG"
+            exit 1
+          fi
+
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Prepare
@@ -41,4 +65,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: release/*

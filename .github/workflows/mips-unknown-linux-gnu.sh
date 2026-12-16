@@ -1,12 +1,24 @@
 #!/bin/bash
 
+set -euo pipefail
+
 # Change to the directory where the script is located
 cd "$(dirname "$0")"
 
 # Set up rust build environment
 rustup toolchain install nightly
 rustup component add rust-src --toolchain nightly
-sudo apt install -y patchelf gcc-mips-linux-gnu binutils-mips-linux-gnu musl-tools
+sudo apt-get update
+sudo apt-get install -y patchelf gcc-mips-linux-gnu g++-mips-linux-gnu binutils-mips-linux-gnu musl-tools
+
+command -v mips-linux-gnu-gcc
+command -v mips-linux-gnu-g++
+command -v mips-linux-gnu-ar
+
+export CC_mips_unknown_linux_gnu=mips-linux-gnu-gcc
+export CXX_mips_unknown_linux_gnu=mips-linux-gnu-g++
+export AR_mips_unknown_linux_gnu=mips-linux-gnu-ar
+export CARGO_TARGET_MIPS_UNKNOWN_LINUX_GNU_LINKER=mips-linux-gnu-gcc
 
 # Set up for glibc
 rm -rf ~/.rustup/mips-unknown-linux-gnu.json
